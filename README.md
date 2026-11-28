@@ -58,13 +58,13 @@ For some drivers (`cx24117`, `tda18212`, `stv090x`, `mb86a16`, `stb6100`,
 `isl6422/3`, `stv6110x`, `si2168`, `si2157`, `tda1004x`, `zl10353`,
 `cxd2820r`), TBS extended the mainline driver with extra struct fields
 that their bridge drivers depend on. We ship TBS-modified versions of
-these as full modules; DKMS installs them to `/extra/dkms/`, overriding
+these as full modules; DKMS installs them to `updates/dkms/`, overriding
 the kernel's vanilla copies at module-load time.
 
 DKMS 3.x also *moves* the kernel's same-named modules out of
-`/lib/modules/<kver>/kernel/` into its `original_module` archive on
-install, which breaks the kernel package's file list (`dpkg --verify`,
-`pacman -Qkk`). The `POST_INSTALL` hook `restore-original-modules.sh`
+`/usr/lib/modules/<kver>/kernel/` into its `original_module` archive on
+install, which leaves the kernel package with missing files
+(`pacman -Qk linux`). The `POST_INSTALL` hook `restore-original-modules.sh`
 copies them back; ours still win because DKMS's install dir is searched
 first. `dkms uninstall` keeps working as before.
 

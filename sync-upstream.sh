@@ -578,7 +578,7 @@ else
 
     # Build the module list block from KBUILD_OBJ_LINES.
     # Each line "obj-m += <path>/<name>.o" → BUILT_MODULE_NAME[i]=<name>,
-    # BUILT_MODULE_LOCATION[i]=src/<path>, DEST_MODULE_LOCATION[i]=/extra
+    # BUILT_MODULE_LOCATION[i]=src/<path>, DEST_MODULE_LOCATION[i]=/updates/dkms
     module_block=""
     i=0
     for line in "${KBUILD_OBJ_LINES[@]}"; do
@@ -596,7 +596,7 @@ else
         fi
         module_block+="BUILT_MODULE_NAME[$i]=\"$name\""$'\n'
         module_block+="BUILT_MODULE_LOCATION[$i]=\"$location\""$'\n'
-        module_block+="DEST_MODULE_LOCATION[$i]=\"/extra\""$'\n'
+        module_block+="DEST_MODULE_LOCATION[$i]=\"/updates/dkms\""$'\n'
         module_block+=$'\n'
         i=$((i + 1))
     done
